@@ -1,0 +1,6 @@
+[submodule "nvim/.config/nvim"]
+	path = nvim/.config/nvim
+	url = https://github.com/ChrisB200/neovim
+[submodule "tmux"]
+	path = tmux
+	url = https://github.com/ChrisB200/tmux
