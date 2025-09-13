@@ -4,11 +4,6 @@ fpath+=("$(brew --prefix)/share/zsh/site-functions")
 autoload -U promptinit; promptinit
 prompt pure
 
-export GDK_SCALE=2
-export GDK_DPI_SCALE=0.5
-export QT_SCALE_FACTOR=2
-
-
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
@@ -31,7 +26,7 @@ source $ZSH/oh-my-zsh.sh
 alias ls="eza --icons --colour -G -l -ahB"
 
 # History
-SAVEHIST=1000  # Save most-recent 1000 lines
+SAVEHIST=1000
 HISTFILE=~/.zsh_history
 
 # NVIM
@@ -43,23 +38,8 @@ eval "$(tmuxifier init -)"
 
 # NVM
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-
-# >>> conda initialize >>>
-# !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$('/home/chris/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
-if [ $? -eq 0 ]; then
-    eval "$__conda_setup"
-else
-    if [ -f "/home/chris/miniconda3/etc/profile.d/conda.sh" ]; then
-        . "/home/chris/miniconda3/etc/profile.d/conda.sh"
-    else
-        export PATH="/home/chris/miniconda3/bin:$PATH"
-    fi
-fi
-unset __conda_setup
-# <<< conda initialize <<<
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
 # yazi
 function yy() {
@@ -78,24 +58,14 @@ export PATH=$PATH:/home/chris/.spicetify
 
 export TERM=xterm-256color
 
-# noise torch
-if [ -d "$HOME/.local/bin" ] ; then
-    PATH="$HOME/.local/bin:$PATH"
-fi
-
-#pyenv
+# pyenv
 export PYENV_ROOT="$HOME/.pyenv"
 export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init --path)"
 eval "$(pyenv init -)"
 
-# homebrew
-# eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 
-export DOCKER_HOST=unix:///var/run/docker.sock
-
-
-
+# terminal shell integration
 test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
 
 export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home
